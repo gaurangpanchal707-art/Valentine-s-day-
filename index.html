@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bachhhaaa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+background: linear-gradient(135deg,#ff416c,#ff4b2b,#ff758c);
+background-size:400% 400%;
+animation:bgMove 8s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+text-align:center;
+color:white;
+padding:30px;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:50px;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 30px #fff,0 0 40px #ff0057;}
+}
+
+.love-btn{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff416c;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.love-btn:hover{
+transform:scale(1.1);
+}
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+width:85%;
+max-width:400px;
+padding:25px;
+border-radius:20px;
+display:none;
+color:#333;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translate(-50%,-60%);}
+to{opacity:1; transform:translate(-50%,-50%);}
+}
+
+.popup h2{
+font-family:'Great Vibes',cursive;
+color:#ff416c;
+}
+
+.close{
+margin-top:15px;
+background:#ff416c;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.heart{
+position:absolute;
+color:white;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh); opacity:1;}
+100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Happy Valentine's Day ❤️</h1>
+<p>For My Bachhhaaa 💕</p>
+<button class="love-btn" onclick="openLetter()">Open My Heart 💌</button>
+</div>
+
+<div class="popup" id="letter">
+<h2>My Love ❤️</h2>
+<p>
+Meri jaan 💖<br><br>
+
+"Tum meri zindagi ki sabse khoobsurat kahani ho,<br>
+Jise main har din phir se jeena chahta hoon." 🌹<br><br>
+
+"Tumhari muskaan meri sabse badi jeet hai,<br>
+Aur tumhara saath meri sabse badi daulat." 💕<br><br>
+
+Main perfect nahi hoon,<br>
+Par tumhare liye hamesha best rahunga ❤️<br><br>
+
+Happy Valentine's Day meri bachhhaaa 😘<br><br>
+
+Forever Yours,<br>
+Teddy 🧸❤️
+</p>
+<button class="close" onclick="closeLetter()">Close ❤️</button>
+</div>
+
+<script>
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+function closeLetter(){
+document.getElementById("letter").style.display="none";
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+heart.style.animationDuration=Math.random()*3+3+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
